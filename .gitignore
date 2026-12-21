@@ -4,3 +4,7 @@ docs/_chat.txt
 PITCH.md
 node_modules/
 .DS_Store
+docs/images/
+out-preview/
+out-local/
+docs/

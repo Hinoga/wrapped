@@ -1,0 +1,21 @@
+{
+  "name": "wrapped",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "parse": "node src/cli/parse.js",
+    "review": "node src/cli/review.js",
+    "build": "node src/cli/build.js",
+    "qr": "node src/cli/qr.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  }
+}

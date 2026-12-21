@@ -1,0 +1,6 @@
+export const STOPWORDS_ES = new Set(`
+a al algo algun alguna algunas alguno algunos ante antes aqui asi aun aunque bien cada casi como con contra cual cuando cuanto de del desde donde dos el ella ellas ellos en entre era eran eres es esa esas ese eso esos esta estaba estaban estamos estan estar estas este esto estos estoy fue fueron ha haber habia han hasta hay hace hacer hacia he hoy la las le les lo los mas me mi mis mismo mucho muchos muy nada ni no nos nosotros nuestra nuestro o os otra otro otros para pero poco por porque pues que quien quienes se sea ser si sido sin sobre solo son soy su sus tambien tan tanto te tenemos tener tengo ti tiene tienen todo todos tu tus un una unas uno unos usted va vamos van vas veces vez voy vos ya yo
+pa pq porq xq porfa pues entonces ahi alla aca ahora luego despues siempre nunca mejor tal vez ver vea veo mira dale bueno bueno vale ok okay oye ayer manana tarde noche dia dias hora horas semana tiempo cosa cosas parte forma
+estoy estas esta estamos estan estes estuvo estuve estaba tuve tuvo tengas tenga tenia puedo puedes puede podemos podria quiero quieres quiere queria quieren seria sera seamos sean fui fuimos eran era hizo hice hacemos haces hago haga
+tambien tampoco mismo misma cuando mientras durante segun hacia cada otra otras todas todas toda muchas mucha poco poca pocos mas menos
+`.split(/\s+/).filter(Boolean))

@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "unlock_date": "2026-12-24",
+  "expire_date": "2026-12-31",
+  "closing_text": "Gracias por este año.",
+  "closing_lines": ["Contigo cualquier día es mejor."],
+  "signature": "Con cariño",
+  "first_message": {
+    "contact": "Ana",
+    "messages": [{ "from": "yo", "text": "Hola mi amor", "time": "9:00 a. m." }]
+  },
+  "scenes": [
+    { "type": "quote", "date": "2026-02-01", "text": "Siempre contigo, amor", "from": "tu" },
+    {
+      "type": "moment",
+      "date": "2026-02-14",
+      "title": "Un día cualquiera",
+      "caption": "Cabe en una foto.",
+      "photos": ["placeholder.jpg"]
+    },
+    { "type": "mosaic", "headline": "Así se ve un año.", "sub": "Todo junto." }
+  ],
+  "exclude": [],
+  "words_show": ["amor", "contigo", "feliz"],
+  "emojis_show": ["🤍", "😍"],
+  "day_notes": {}
+}
