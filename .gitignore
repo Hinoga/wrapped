@@ -1,0 +1,6 @@
+data/
+out/
+docs/_chat.txt
+PITCH.md
+node_modules/
+.DS_Store
