@@ -49,9 +49,13 @@ export function renderHeatmap({ months, max, notes, legend, prompt, streak }) {
   const grid = h('div', 'heatmap')
   grid.append(renderHalf(first, max, notes, weekdayOffset(first[0].date)), renderHalf(second, max, notes, weekdayOffset(second[0].date)))
   const key = h('div', 'legend')
-  key.append(h('span', '', legend.less))
-  for (const level of LEGEND_LEVELS) key.append(h('i', `swatch l${level}`))
-  key.append(h('span', '', legend.more), h('i', 'swatch zero'), h('span', '', legend.together))
+  const none = h('div', 'legend-row')
+  none.append(h('i', 'swatch zero'), h('span', '', legend.none))
+  const scale = h('div', 'legend-row')
+  scale.append(h('span', '', legend.less))
+  for (const level of LEGEND_LEVELS) scale.append(h('i', `swatch l${level}`))
+  scale.append(h('span', '', legend.more))
+  key.append(none, scale)
   const readout = h('p', 'readout', prompt)
   readout.setAttribute('aria-live', 'polite')
   let selected = null
@@ -62,7 +66,7 @@ export function renderHeatmap({ months, max, notes, legend, prompt, streak }) {
     cell.classList.add('selected')
     const count = Number(cell.dataset.messages)
     const note = notes[cell.dataset.date]
-    const detail = note ?? (count === 0 ? legend.togetherDay : `${formatNumber(count)} mensajes`)
+    const detail = note ?? (count === 0 ? legend.noneDay : `${formatNumber(count)} mensajes`)
     readout.replaceChildren(h('strong', '', formatDate(cell.dataset.date)), h('span', '', detail))
     readout.classList.add('filled')
   }

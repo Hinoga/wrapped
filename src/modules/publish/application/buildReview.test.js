@@ -18,7 +18,8 @@ function review(config) {
     expire_date: '2026-12-31',
     exclude: [],
     closing_text: 'fin',
-    first_message: { contact: 'Ana', messages: [{ from: 'yo', text: 'hola', time: '9:00' }] },
+    names: { yo: 'Leo', tu: 'Ana' },
+    first_message: { messages: [{ from: 'yo', text: 'hola', time: '9:00' }, { from: 'tu', kind: 'audio', time: '9:01' }] },
     closing_lines: [],
     signature: '',
     scenes: [{ type: 'quote', date: '2026-01-01', text: 'frase tranquila', from: 'yo' }],
@@ -31,7 +32,7 @@ function review(config) {
 
 test('renders the scenes and first message from the config', () => {
   const text = review()
-  assert.match(text, /First messages \(Ana\): yo: hola/)
+  assert.match(text, /First messages: yo: hola \/ tu: audio/)
   assert.match(text, /frase tranquila/)
   assert.match(text, /Messages 3 through 2026-01-02/)
 })

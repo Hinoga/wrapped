@@ -20,7 +20,7 @@ export function playfulSlide({ stats, config }) {
     visual: {
       type: 'lines',
       pills,
-      lines: playful.lines.map((line) => ({ text: line.text, from: line.from, label: voiceLabel(line.from, line.date) })),
+      lines: playful.lines.map((line) => ({ text: line.text, from: line.from, label: voiceLabel(line.from, line.date, config.names) })),
     },
   }
 }

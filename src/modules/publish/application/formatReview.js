@@ -13,7 +13,7 @@ export function formatReview({ config, published, report, topicWarnings }) {
     `Words shown: ${published.words.map((entry) => `${entry.word}(${entry.count})`).join(' ')}`,
     `Emojis shown: ${published.emojis.map((entry) => `${entry.emoji}(${entry.count})`).join(' ')}`,
     '',
-    `First messages (${config.first_message.contact}): ${config.first_message.messages.map((message) => `${message.from}: ${message.text}`).join(" / ")}`,
+    `First messages: ${config.first_message.messages.map((message) => `${message.from}: ${message.kind === "audio" ? "audio" : message.text}`).join(" / ")}`,
     '',
     'Scenes:',
     ...config.scenes.map(describeScene),

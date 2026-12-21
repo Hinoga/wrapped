@@ -4,6 +4,7 @@ import { sceneSlides } from './sceneSlides.js'
 
 test('builds one slide per scene in config order, indexed by position', () => {
   const config = {
+    names: { yo: 'Leo', tu: 'Ana' },
     photos: { 'a.jpg': 'data:a' },
     scenes: [
       { type: 'quote', date: '2026-01-01', text: 'q', from: 'yo' },

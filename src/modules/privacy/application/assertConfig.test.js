@@ -19,6 +19,7 @@ function config(overrides = {}) {
     unlock_date: '2026-12-25',
     expire_date: '2026-12-31',
     closing_text: 'gracias',
+    names: { yo: 'Leo', tu: 'Ana' },
     first_message: firstMessage(),
     scenes: [{ type: 'quote', date: '2026-02-01', text: 'te quiero', from: 'yo' }],
     words_show: ['amor'],
@@ -29,7 +30,7 @@ function config(overrides = {}) {
   }
 }
 
-const firstMessage = (text = 'hola Leo') => ({ contact: 'Ana', messages: [{ from: 'yo', text, time: '9:00' }] })
+const firstMessage = (text = 'hola Leo') => ({ messages: [{ from: 'yo', text, time: '9:00' }] })
 
 function problemsOf(cfg, st = stats()) {
   try {
@@ -62,12 +63,32 @@ test('rejects an empty scenes list', () => {
 })
 
 test('rejects a first_message without messages', () => {
-  assert.match(problemsOf(config({ first_message: { contact: 'Ana' } })), /first_message.messages is required/)
-  assert.match(problemsOf(config({ first_message: { contact: 'Ana', messages: [] } })), /first_message.messages is required/)
+  assert.match(problemsOf(config({ first_message: {} })), /first_message.messages is required/)
+  assert.match(problemsOf(config({ first_message: { messages: [] } })), /first_message.messages is required/)
 })
 
 test('reports a missing first_message without throwing a TypeError', () => {
   assert.match(problemsOf(config({ first_message: undefined })), /first_message.messages is required/)
+})
+
+test('rejects missing names', () => {
+  assert.match(problemsOf(config({ names: undefined })), /names.yo and names.tu are required/)
+  assert.match(problemsOf(config({ names: { yo: 'Leo' } })), /names.yo and names.tu are required/)
+  assert.match(problemsOf(config({ names: { tu: 'Ana' } })), /names.yo and names.tu are required/)
+})
+
+test('rejects identifiers and excluded keywords in names', () => {
+  assert.match(problemsOf(config({ names: { yo: 'a@b.com', tu: 'Ana' } })), /email/)
+  assert.match(problemsOf(config({ names: { yo: 'Leo', tu: 'un secreto' } })), /excluded keyword/)
+})
+
+test('rejects identifiers and excluded keywords in month notes', () => {
+  assert.match(problemsOf(config({ month_notes: { '2026-10': 'a@b.com' } })), /email/)
+  assert.match(problemsOf(config({ month_notes: { '2026-10': 'un secreto' } })), /excluded keyword/)
+})
+
+test('accepts clean month notes and audio messages without text', () => {
+  assert.equal(problemsOf(config({ month_notes: { '2026-10': 'Nos separó una ciudad.' }, first_message: { messages: [{ from: 'yo', kind: 'audio', time: '0:05' }] } })), null)
 })
 
 test('rejects an empty words_show', () => {
@@ -215,7 +236,7 @@ test('rejects every per-person key in the stats', () => {
 })
 
 test('the error lists every problem', () => {
-  const message = problemsOf(config({ year: 2025, words_show: ['inventada'], emojis_show: ['🔥'], scenes: [], first_message: { contact: 'Ana' } }))
+  const message = problemsOf(config({ year: 2025, words_show: ['inventada'], emojis_show: ['🔥'], scenes: [], first_message: {} }))
   assert.match(message, /does not match/)
   assert.match(message, /scenes is empty/)
   assert.match(message, /first_message.messages is required/)

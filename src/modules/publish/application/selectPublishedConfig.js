@@ -3,12 +3,13 @@ import { publishScene } from './publishScene.js'
 export function selectPublishedConfig(config, photos) {
   return {
     closing_text: config.closing_text,
+    names: { yo: config.names.yo, tu: config.names.tu },
+    month_notes: config.month_notes ?? {},
     nickname: config.nickname ?? '',
     closing_lines: config.closing_lines ?? [],
     signature: config.signature ?? '',
     first_message: {
-      contact: config.first_message.contact,
-      messages: config.first_message.messages.map((message) => ({ from: message.from, text: message.text, time: message.time })),
+      messages: config.first_message.messages.map((message) => ({ from: message.from, kind: message.kind ?? 'text', text: message.text ?? '', time: message.time })),
     },
     scenes: config.scenes.map(publishScene),
     photos: Object.fromEntries(photos),

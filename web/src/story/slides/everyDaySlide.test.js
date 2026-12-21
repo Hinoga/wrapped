@@ -14,16 +14,10 @@ test('headlines active days out of elapsed days with grouped thousands', () => {
   assert.equal(slide.chapter, 1)
 })
 
-test('explains the squares and the empty days when some days were quiet', () => {
+test('explains that each square is a day without claiming why days were quiet', () => {
   const { sub } = everyDaySlide({ stats: stats(98, 100), config: {} })
-  assert.ok(sub.includes('Cada cuadrito es un día.'))
-  assert.ok(sub.includes('Los vacíos: era porque estábamos juntos.'))
-})
-
-test('omits the together explanation when every day was active', () => {
-  const { sub } = everyDaySlide({ stats: stats(100, 100), config: {} })
-  assert.ok(sub.includes('Cada cuadrito es un día.'))
-  assert.ok(!sub.includes('Los vacíos'))
+  assert.equal(sub, 'Cada cuadrito es un día del año.')
+  assert.ok(!sub.includes('estábamos juntos'))
 })
 
 test('builds a heatmap with the max, notes, streak, legend and prompt', () => {
@@ -33,8 +27,8 @@ test('builds a heatmap with the max, notes, streak, legend and prompt', () => {
   assert.deepEqual(visual.notes, { '2026-01-02': 'viaje' })
   assert.ok(visual.streak.includes('40'))
   assert.ok(visual.streak.includes('Duolingo'))
-  assert.deepEqual(Object.keys(visual.legend).sort(), ['less', 'more', 'together', 'togetherDay'])
-  assert.ok(visual.prompt.length > 0)
+  assert.deepEqual(visual.legend, { none: 'Sin mensajes', less: 'Pocos', more: 'Muchos', noneDay: 'Casi sin celular 🤍' })
+  assert.equal(visual.prompt, 'Toca o desliza el dedo sobre los días para ver cuánto nos escribimos')
 })
 
 test('the streak follows the longest streak in the stats', () => {

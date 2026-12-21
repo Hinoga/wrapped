@@ -4,7 +4,8 @@ import { formatReview } from './formatReview.js'
 
 const input = (overrides = {}) => ({
   config: {
-    first_message: { contact: 'Ana', messages: [{ from: 'yo', text: 'hola Leo', time: '9:00' }] },
+    names: { yo: 'Leo', tu: 'Ana' },
+    first_message: { messages: [{ from: 'yo', kind: 'audio', text: '', time: '0:05' }, { from: 'tu', kind: 'text', text: 'hola Leo', time: '0:13' }] },
     closing_lines: ['linea uno'],
     signature: 'Leo',
     scenes: [
@@ -30,7 +31,7 @@ test('summarises parse report, totals, words and emojis', () => {
 
 test('lists the first message, every scene with its texts and photos, playful lines and closing', () => {
   const text = formatReview(input())
-  assert.match(text, /First messages \(Ana\): yo: hola Leo/)
+  assert.match(text, /First messages: yo: audio \/ tu: hola Leo/)
   assert.match(text, /quote\n\s+frase uno/)
   assert.match(text, /moment \[a\.jpg, b\.jpg\]\n\s+Titulo\n\s+Leyenda/)
   assert.match(text, /2026-01-03 tu: guiño/)

@@ -13,6 +13,9 @@ function publishedTexts(config) {
     ...(config.closing_lines ?? []),
     config.signature,
     config.nickname,
+    config.names?.yo,
+    config.names?.tu,
+    ...Object.values(config.month_notes ?? {}),
     ...Object.values(config.day_notes ?? {}),
     config.closing_text,
     config.playful?.headline,
@@ -38,6 +41,7 @@ export function assertConfig(config, stats) {
   else if (config.unlock_date > config.expire_date) problems.push('unlock_date is after expire_date')
   if (!config.scenes.length) problems.push('scenes is empty')
   if (!config.first_message?.messages?.length) problems.push('first_message.messages is required')
+  if (!config.names?.yo || !config.names?.tu) problems.push('names.yo and names.tu are required')
   if (!(config.words_show ?? []).length) problems.push('words_show needs at least one word')
   if (config.playful && (!Array.isArray(config.playful.emojis) || !Array.isArray(config.playful.lines) || !config.playful.headline)) {
     problems.push('playful needs headline, emojis and lines')

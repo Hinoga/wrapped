@@ -36,7 +36,9 @@ function config(overrides = {}) {
     unlock_date: '2026-12-25',
     expire_date: '2026-12-31',
     exclude: ['secreto'],
-    first_message: { contact: 'Ana', messages: [{ from: 'yo', text: 'frase inicial unica', time: '9:00' }] },
+    names: { yo: 'Leo', tu: 'Ana' },
+    month_notes: { '2026-01': 'nota de mes unica' },
+    first_message: { messages: [{ from: 'yo', text: 'frase inicial unica', time: '9:00' }] },
     scenes: [
       { type: 'moment', date: '2026-01-02', title: 'Titulo del momento', caption: 'Leyenda del momento', photos: ['foto.jpg', 'otra.jpg'], quote: { date: '2026-01-02', text: 'cita del momento unica', from: 'tu' } },
       { type: 'quote', date: '2026-01-02', text: 'frase de amor unica', from: 'yo' },
@@ -100,6 +102,8 @@ test('decrypting the vault with the generated passphrase yields the payload', as
   assert.equal(payload.stats.data_through, '2026-01-03')
   assert.equal(payload.config.closing_text, 'texto de cierre unico')
   assert.equal(payload.config.first_message.messages[0].text, 'frase inicial unica')
+  assert.deepEqual(payload.config.names, { yo: 'Leo', tu: 'Ana' })
+  assert.deepEqual(payload.config.month_notes, { '2026-01': 'nota de mes unica' })
   assert.equal(payload.config.scenes[0].title, 'Titulo del momento')
   assert.deepEqual(payload.config.scenes.map((scene) => scene.type), ['moment', 'quote', 'moment', 'pick', 'mosaic'])
   assert.equal(payload.config.scenes[1].text, 'frase de amor unica')

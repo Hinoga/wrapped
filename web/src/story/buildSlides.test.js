@@ -28,7 +28,8 @@ function payload({ stats = {}, config = {} } = {}) {
       closing_text: 'Gracias por todo.',
       closing_lines: ['Una linea.'],
       signature: 'Te amo - Leo',
-      first_message: { contact: 'Ana', messages: [{ from: 'yo', text: 'hola', time: '9:00' }] },
+      names: { yo: 'Leo', tu: 'Ana' },
+      first_message: { messages: [{ from: 'yo', kind: 'audio', text: '', time: '9:00' }] },
       photos: { 'a.jpg': 'data:a' },
       scenes: [
         { type: 'quote', date: '2026-01-01', text: 'inicio', from: 'yo' },
@@ -91,7 +92,7 @@ test('the closing slide is last and uses the closing text, lines and signature',
   const closing = buildSlides(payload()).at(-1)
   assert.equal(closing.id, 'closing')
   assert.equal(closing.headline, 'Gracias por todo.')
-  assert.deepEqual(closing.lines, ['Una linea.', 'Y esto apenas empieza.'])
+  assert.deepEqual(closing.lines, ['Una linea.'])
   assert.equal(closing.signature, 'Te amo - Leo')
 })
 

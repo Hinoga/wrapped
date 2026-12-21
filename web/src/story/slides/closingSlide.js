@@ -6,7 +6,7 @@ export function closingSlide({ config }) {
     theme: 'night',
     kicker: '',
     headline: config.closing_text,
-    lines: [...config.closing_lines, 'Y esto apenas empieza.'],
+    lines: config.closing_lines,
     signature: config.signature,
     visual: { type: 'glow', hearts: true },
   }
