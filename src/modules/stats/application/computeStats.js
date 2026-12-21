@@ -12,11 +12,12 @@ import { computeMedia } from './computeMedia.js'
 import { extractWords } from './extractWords.js'
 import { extractEmojis } from './extractEmojis.js'
 import { countPhrases } from './countPhrases.js'
+import { countTerms } from './countTerms.js'
 import { dayNumber } from './dayNumber.js'
 
 export const SCHEMA_VERSION = 1
 
-export function computeStats(allMessages, { year, excludedDates = new Set(), hiddenWords = new Set(), keptWords = new Set(), isTextUsable = () => true }) {
+export function computeStats(allMessages, { year, excludedDates = new Set(), hiddenWords = new Set(), keptWords = new Set(), terms = [], isTextUsable = () => true }) {
   const messages = selectYear(allMessages, year)
   if (!messages.length) throw new Error(`No messages found for ${year}`)
   const daily = buildDaily(messages, year)
@@ -48,6 +49,7 @@ export function computeStats(allMessages, { year, excludedDates = new Set(), hid
     words: extractWords(usableTexts, { hidden: hiddenWords, keep: keptWords }),
     emojis: extractEmojis(usableTexts),
     phrases: countPhrases(usableTexts),
+    terms: countTerms(usableTexts, terms),
     style: computeStyle(textMessages),
     media: computeMedia(messages),
     calls: { count: messages.filter((message) => message.kind === 'call').length },

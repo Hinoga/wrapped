@@ -15,5 +15,6 @@ export function selectPublishedStats(stats, config) {
     words: stats.words.filter((entry) => wordsShown.has(entry.word)),
     emojis: stats.emojis.filter((entry) => emojisShown.has(entry.emoji)),
     phrases: stats.phrases,
+    terms: stats.terms.filter((entry) => entry.count > 0),
   }
 }

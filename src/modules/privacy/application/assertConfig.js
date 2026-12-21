@@ -13,6 +13,7 @@ function publishedTexts(config) {
     ...(config.closing_lines ?? []),
     config.signature,
     config.nickname,
+    ...(config.terms_show ?? []).map((term) => term.label),
     config.names?.yo,
     config.names?.tu,
     ...Object.values(config.month_notes ?? {}),
@@ -56,6 +57,10 @@ export function assertConfig(config, stats) {
   }
   const knownWords = new Set(stats.words.map((entry) => entry.word))
   for (const word of config.words_show ?? []) if (!knownWords.has(word)) problems.push(`words_show "${word}" is not in the computed words`)
+  for (const term of config.terms_show ?? []) {
+    if (!term.match || !term.label) problems.push('terms_show needs match and label')
+  }
+  for (const entry of stats.terms ?? []) if (entry.count === 0) problems.push(`terms_show "${entry.label}" never appears in the chat`)
   const knownEmojis = new Set(stats.emojis.map((entry) => entry.emoji))
   for (const emoji of [...(config.emojis_show ?? []), ...(config.playful?.emojis ?? [])]) {
     if (!knownEmojis.has(emoji)) problems.push(`emoji ${emoji} is not in the computed emojis`)

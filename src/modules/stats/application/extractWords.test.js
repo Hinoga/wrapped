@@ -37,3 +37,7 @@ test('mid-sentence capitalised names are removed while sentence-initial capitals
   assert.ok(result.includes('casa'))
   assert.ok(result.includes('playa'))
 })
+
+test('merges accent variants under the most common spelling', () => {
+  assert.deepEqual(extractWords(['súper super súper']), [{ word: 'súper', count: 3 }])
+})

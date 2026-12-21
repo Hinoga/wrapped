@@ -1,4 +1,4 @@
-export function intensityLevel(count, max) {
+export function intensityLevel(count, cutoffs) {
   if (count === 0) return 0
-  return Math.min(4, Math.ceil((count / max) * 4))
+  return 1 + cutoffs.filter((cutoff) => count > cutoff).length
 }

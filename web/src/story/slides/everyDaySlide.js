@@ -1,5 +1,6 @@
 import { formatNumber } from '../../format/formatNumber.js'
 import { groupDaysByMonth } from '../groupDaysByMonth.js'
+import { quantileCutoffs } from '../quantileCutoffs.js'
 
 export function everyDaySlide({ stats, config }) {
   return {
@@ -13,11 +14,11 @@ export function everyDaySlide({ stats, config }) {
     visual: {
       type: 'heatmap',
       months: groupDaysByMonth(stats.daily),
-      max: Math.max(...stats.daily.counts),
+      cutoffs: quantileCutoffs(stats.daily.counts),
       notes: config.day_notes ?? {},
       streak: `🔥 Racha de ${formatNumber(stats.totals.longest_streak.days)} días seguidos, como en Duolingo`,
       prompt: 'Toca o desliza el dedo sobre los días para ver cuánto nos escribimos',
-      legend: { none: 'Sin mensajes', less: 'Pocos', more: 'Muchos', noneDay: 'Casi sin celular 🤍' },
+      legend: { less: 'Menos', more: 'Más' },
     },
   }
 }

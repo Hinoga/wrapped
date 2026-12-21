@@ -243,3 +243,22 @@ test('the error lists every problem', () => {
   assert.match(message, /words_show/)
   assert.match(message, /emoji/)
 })
+
+test('accepts configured terms that appear in the chat', () => {
+  const terms = [{ match: 'mi amor', label: 'mi amor' }]
+  assertConfig(config({ terms_show: terms }), stats({ terms: [{ label: 'mi amor', count: 4 }] }))
+})
+
+test('rejects a term that never appears in the chat', () => {
+  const terms = [{ match: 'mi cielo', label: 'mi cielo' }]
+  assert.throws(() => assertConfig(config({ terms_show: terms }), stats({ terms: [{ label: 'mi cielo', count: 0 }] })), /mi cielo/)
+})
+
+test('rejects a term without a match or label', () => {
+  assert.throws(() => assertConfig(config({ terms_show: [{ match: 'mi amor' }] }), stats()), /match and label/)
+})
+
+test('rejects a term label with an excluded keyword', () => {
+  const terms = [{ match: 'mi secreto', label: 'mi secreto' }]
+  assert.throws(() => assertConfig(config({ terms_show: terms }), stats({ terms: [{ label: 'mi secreto', count: 2 }] })), /excluded keyword/)
+})

@@ -23,6 +23,7 @@ export function prepareStats(fileSystem, paths) {
     excludedDates: new Set(exclude.filter((entry) => DATE.test(entry))),
     hiddenWords: hiddenWordsOf(exclude, parsed.speakers),
     keptWords: new Set(config.words_show),
+    terms: config.terms_show ?? [],
     isTextUsable: createTextFilter(exclude),
   })
   assertConfig(config, stats)

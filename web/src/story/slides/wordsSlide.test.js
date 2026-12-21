@@ -15,9 +15,21 @@ test('lists only shown words and headlines the top one', () => {
   assert.match(slide.sub, /«playa»/)
 })
 
-test('headlines the most written word of the year', () => {
+test('headlines the words and phrases we say most', () => {
   const slide = wordsSlide({ stats, config: { words_show: ['cariño'] } })
-  assert.equal(slide.headline, 'La palabra que más escribimos este año.')
+  assert.equal(slide.headline, 'Las palabras que más nos decimos.')
+})
+
+test('merges phrases into the words, sorted by count, and headlines the top item', () => {
+  const withTerms = { ...stats, terms: [{ label: 'mi cielo', count: 900 }, { label: 'nunca', count: 0 }] }
+  const slide = wordsSlide({ stats: withTerms, config: { words_show: ['cariño', 'playa'] } })
+  assert.deepEqual(slide.visual.words.map((entry) => entry.word), ['mi cielo', 'cariño', 'playa'])
+  assert.match(slide.sub, /«mi cielo»/)
+})
+
+test('a phrase alone is enough to show the slide', () => {
+  const slide = wordsSlide({ stats: { ...stats, terms: [{ label: 'mi cielo', count: 10 }] }, config: { words_show: [] } })
+  assert.deepEqual(slide.visual.words, [{ word: 'mi cielo', count: 10 }])
 })
 
 test('words the top count as more than the atLeast floor', () => {

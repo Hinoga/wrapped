@@ -39,6 +39,7 @@ Supported formats: iOS `[d/m/yy, hh:mm:ss] Name: text` and Android `d/m/yy, hh:m
 | `scenes` | Ordered list shown after the data slides. Types: `quote` `{ date, text, from }`, `moment` `{ date, title, caption, photos, peak?, quote? }`, `pick` `{ headline, sub, cards }`, `mosaic` `{ headline, sub }`. `from` is `yo` or `tu`. Photos are files in `data/photos`. |
 | `exclude` | Keywords or `YYYY-MM-DD` dates. Matching messages are left out of words, emojis, phrases, busiest and quiet days. |
 | `words_show`, `emojis_show` | Allowlists for the words and emojis shown. |
+| `terms_show` | Phrases counted as one item next to the words: `[{ match, label }]`, where `match` is the accent-folded text to count and `label` is what is shown. |
 | `day_notes` | One line per date, shown when that day is tapped in the heatmap. |
 | `playful` | Optional card: `{ headline, emojis, lines: [{ date, text, from }] }`. |
 

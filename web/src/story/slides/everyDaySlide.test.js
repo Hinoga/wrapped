@@ -20,14 +20,14 @@ test('explains that each square is a day without claiming why days were quiet', 
   assert.ok(!sub.includes('estábamos juntos'))
 })
 
-test('builds a heatmap with the max, notes, streak, legend and prompt', () => {
+test('builds a heatmap with the cutoffs, notes, streak, legend and prompt', () => {
   const { visual } = everyDaySlide({ stats: stats(98, 100), config: { day_notes: { '2026-01-02': 'viaje' } } })
   assert.equal(visual.type, 'heatmap')
-  assert.equal(visual.max, 5)
+  assert.equal(visual.cutoffs.length, 5)
   assert.deepEqual(visual.notes, { '2026-01-02': 'viaje' })
   assert.ok(visual.streak.includes('40'))
   assert.ok(visual.streak.includes('Duolingo'))
-  assert.deepEqual(visual.legend, { none: 'Sin mensajes', less: 'Pocos', more: 'Muchos', noneDay: 'Casi sin celular 🤍' })
+  assert.deepEqual(visual.legend, { less: 'Menos', more: 'Más' })
   assert.equal(visual.prompt, 'Toca o desliza el dedo sobre los días para ver cuánto nos escribimos')
 })
 
