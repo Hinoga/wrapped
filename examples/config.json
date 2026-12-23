@@ -2,6 +2,7 @@
   "year": 2026,
   "unlock_date": "2026-12-24",
   "expire_date": "2026-12-31",
+  "teasers": ["Aquí adentro cabe un año entero.", "Hay fotos esperando su turno."],
   "closing_text": "Gracias por este año.",
   "closing_lines": ["Contigo cualquier día es mejor."],
   "signature": "Con cariño",

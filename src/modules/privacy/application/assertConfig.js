@@ -11,6 +11,7 @@ function publishedTexts(config) {
     ...config.scenes.flatMap(sceneTexts),
     ...(config.first_message?.messages ?? []).map((message) => message.text),
     ...(config.closing_lines ?? []),
+    ...(config.teasers ?? []),
     config.signature,
     config.nickname,
     ...(config.terms_show ?? []).map((term) => term.label),

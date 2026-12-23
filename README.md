@@ -32,6 +32,7 @@ Supported formats: iOS `[d/m/yy, hh:mm:ss] Name: text` and Android `d/m/yy, hh:m
 |---|---|
 | `year` | Year to tell. Must match the chat. |
 | `unlock_date`, `expire_date` | The page shows a countdown before and a closing card after. Both are UI only and follow the phone's clock. |
+| `teasers` | Short lines that rotate in random order under the countdown. They are encrypted with the rest. |
 | `closing_text` | Line shown before "Y esto apenas empieza." |
 | `first_message` | `{ contact, messages: [{ from, text, time }] }`, the real lines shown as a chat on the "first day" slide. |
 | `nickname` | Optional pet name used in the cover headline. |
