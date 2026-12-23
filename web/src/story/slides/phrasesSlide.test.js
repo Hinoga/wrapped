@@ -21,7 +21,7 @@ test('shows each phrase count floored with atLeast, in chapter 1', () => {
 })
 
 test('headlines what we say most', () => {
-  assert.equal(phrasesSlide({ stats, config: { emojis_show: [] } }).headline, 'Lo que más nos decimos.')
+  assert.equal(phrasesSlide({ stats, config: { emojis_show: [] } }).headline, 'Lo que nos decimos siempre.')
 })
 
 test('words the te extraño count as more than the floored value', () => {

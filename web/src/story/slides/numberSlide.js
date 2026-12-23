@@ -11,7 +11,7 @@ export function numberSlide({ stats }) {
     headline: 'mensajes.',
     lines: [
       `Cerca de ${formatNumber(perDay)} cada día, durante ${formatNumber(stats.days_elapsed)} días.`,
-      'Así hablamos cuando no estamos juntos.',
+      'Así nos hablamos cuando no estamos juntitos.',
       'Cada uno es un “cómo vas” o un “te pienso”.',
     ],
     visual: { type: 'counter', value: stats.totals.messages },

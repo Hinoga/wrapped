@@ -21,7 +21,7 @@ test('builds emoji pills with "más de" and atLeast counts, only for playful emo
 
 test('sets the kicker and the note that introduce the moments', () => {
   const slide = playfulSlide({ stats, config: { playful, names } })
-  assert.equal(slide.kicker, 'Y como no todo es dulce…')
+  assert.equal(slide.kicker, 'Y no todo es dulce…')
   assert.equal(slide.note, 'Ahora, los momentos que no caben en un chat.')
 })
 

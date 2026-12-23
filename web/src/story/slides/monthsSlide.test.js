@@ -58,7 +58,7 @@ test('appends the growth sentence to the month note only when there is growth', 
 test('bars carry no note and the visual explains the tap', () => {
   const { visual } = monthsSlide({ stats: { per_month: perMonth }, config: { month_notes: { '2026-09': 'Nota.' } } })
   assert.ok(visual.bars.every((bar) => !('note' in bar)))
-  assert.equal(visual.tapHint, 'Toca cada barra para ver cuántos mensajes nos escribimos ese mes y cuántos por día.')
+  assert.equal(visual.tapHint, 'Toca cada barra: mira cuántos mensajes nos escribimos ese mes y cuántos por día.')
 })
 
 test('mentions growth only when there is growth', () => {

@@ -265,10 +265,10 @@ test('rejects a term label with an excluded keyword', () => {
 
 const waitingConfig = (patch = {}) => ({
   date: '2026-12-24',
-  scenes: Array.from({ length: 4 }, () => ({ icon: 'i', kicker: 'k', title: 't', clue: 'una pista', game: { type: 'catch', intro: 'toca', emojis: ['e'], seconds: 5 }, ...patch })),
+  scenes: Array.from({ length: 4 }, () => ({ icon: 'i', kicker: 'k', title: 't', clue: 'una pista', game: { type: 'catch', intro: 'toca', rule: 'r', win: 'w', lose: 'l', goal: 1, emojis: ['e', 'f'], seconds: 5 }, ...patch })),
 })
 const huntConfig = (patch = {}) => ({
-  title: 't', intro: 'i', prize_title: 'p', prize_signature: 's',
+  title: 't', intro: 'i', prize_title: 'p', prize_signature: 's', found_label: 'f',
   items: [{ id: 'a', tier: 'easy', emoji: 'e', line: 'l', hint: 'h', spot: { slide: 'cover', gesture: 'tap', at: { left: '1%' } }, ...patch }],
 })
 

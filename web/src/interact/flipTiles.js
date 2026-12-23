@@ -5,7 +5,7 @@ export function flipTiles(node, { sound, haptics }) {
   const hint = node.querySelector('.hint')
   let flipped = 0
   const label = () => {
-    if (hint) hint.textContent = flipped === tiles.length ? 'Todo el año, en estas fotos 🤍' : `Voltea cada cuadro · ${flipped}/${tiles.length}`
+    if (hint) hint.textContent = flipped === tiles.length ? 'Ese fue nuestro año 🤍' : `Voltea cada cuadro · ${flipped}/${tiles.length}`
   }
   tiles.forEach((image) => {
     const card = h('button', 'tile-card')

@@ -5,16 +5,18 @@ export function renderHuntTray({ hunt, store, sound, haptics }) {
   const element = h('div', 'hunt')
   const tray = h('button', 'hunt-tray')
   tray.type = 'button'
-  tray.hidden = true
   const panel = h('div', 'hunt-panel')
   panel.hidden = true
   element.append(tray, panel)
 
   const refresh = () => {
     const progress = huntProgress(hunt.items, store.found())
-    tray.hidden = progress.found.length === 0
-    tray.replaceChildren(...hunt.items.map((item) => h('span', progress.found.includes(item) ? 'slot on' : 'slot', progress.found.includes(item) ? item.emoji : '·')))
-    tray.setAttribute('aria-label', `Tesoro: ${progress.found.length} de ${hunt.items.length}`)
+    tray.replaceChildren(...hunt.items.map((item, index) => {
+      const slot = h('span', progress.found.includes(item) ? 'slot on' : 'slot', item.emoji)
+      slot.style.setProperty('--n', String(index))
+      return slot
+    }), h('span', 'slot-mark', progress.complete ? '♥' : '?'))
+    tray.setAttribute('aria-label', `Caritas: ${progress.found.length} de ${hunt.items.length}`)
     return progress
   }
 
@@ -27,7 +29,8 @@ export function renderHuntTray({ hunt, store, sound, haptics }) {
     const rows = hunt.items.map((item) => {
       const found = progress.found.includes(item)
       const row = h('li', found ? 'hunt-row found' : 'hunt-row')
-      row.append(h('span', 'hunt-emoji', found ? item.emoji : '❔'), h('span', 'hunt-text', found ? item.line : item.hint))
+      const text = progress.complete ? item.line : found ? hunt.found_label : item.hint
+      row.append(h('span', found ? 'hunt-emoji on' : 'hunt-emoji', item.emoji), h('span', 'hunt-text', text))
       return row
     })
     const card = h('div', 'hunt-card')
@@ -71,7 +74,7 @@ export function renderHuntTray({ hunt, store, sound, haptics }) {
       const dx = target.left + target.width / 2 - (from.left + from.width / 2)
       const dy = target.top + target.height / 2 - (from.top + from.height / 2)
       const animation = flying.animate(
-        [{ transform: 'translate(-50%, -50%) scale(1)' }, { transform: 'translate(-50%, -50%) scale(2.4)', offset: 0.35 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.6)` }],
+        [{ transform: 'translate(-50%, -50%) scale(1)', filter: 'grayscale(1)' }, { transform: 'translate(-50%, -50%) scale(2.4)', filter: 'grayscale(0)', offset: 0.35 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.6)`, filter: 'grayscale(0)' }],
         { duration: 900, easing: 'cubic-bezier(.3, .7, .3, 1)' },
       )
       animation.finished.then(() => {

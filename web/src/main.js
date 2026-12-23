@@ -49,7 +49,7 @@ async function open(passphrase, message) {
   try {
     enter(await decryptPayload(vault, passphrase))
   } catch (error) {
-    message.textContent = error.message === 'wrong-passphrase' ? 'Esa clave no es. Revísala en la carta.' : 'No se pudo abrir en este navegador. Prueba con Safari o Chrome.'
+    message.textContent = error.message === 'wrong-passphrase' ? 'Esa clave no es, amor. Revísala en la carta.' : 'No se pudo abrir aquí. Prueba con Safari o Chrome.'
   }
 }
 

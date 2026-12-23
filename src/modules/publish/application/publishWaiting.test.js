@@ -12,7 +12,7 @@ test('publishes explicit fields for every game type', () => {
     scenes: [
       scene({ type: 'pairs', intro: 'a', pairs: [{ emoji: 'e', label: 'l', extra: 'x' }], extra: 'x' }),
       scene({ type: 'phrases', intro: 'a', rounds: [{ before: 'b', after: 'a', options: ['o'], answer: 'o', extra: 'x' }] }),
-      scene({ type: 'catch', intro: 'a', emojis: ['e'], seconds: 5, extra: 'x' }),
+      scene({ type: 'catch', intro: 'a', rule: 'r', win: 'w', lose: 'l', goal: 1, emojis: ['e'], seconds: 5, extra: 'x' }),
       scene({ type: 'key', intro: 'a', lines: ['l'], holdMs: 100, extra: 'x' }),
     ],
   }
@@ -20,7 +20,7 @@ test('publishes explicit fields for every game type', () => {
   assert.deepEqual(Object.keys(published).sort(), ['date', 'scenes'])
   assert.deepEqual(published.scenes[0], { icon: 'i', kicker: 'k', title: 't', clue: 'c', game: { type: 'pairs', intro: 'a', pairs: [{ emoji: 'e', label: 'l' }] } })
   assert.deepEqual(published.scenes[1].game.rounds[0], { before: 'b', after: 'a', options: ['o'], answer: 'o' })
-  assert.deepEqual(published.scenes[2].game, { type: 'catch', intro: 'a', emojis: ['e'], seconds: 5 })
+  assert.deepEqual(published.scenes[2].game, { type: 'catch', intro: 'a', rule: 'r', win: 'w', lose: 'l', goal: 1, emojis: ['e'], seconds: 5 })
   assert.deepEqual(published.scenes[3].game, { type: 'key', intro: 'a', lines: ['l'], holdMs: 100 })
 })
 
@@ -29,8 +29,8 @@ test('rejects an unknown game type', () => {
 })
 
 test('publishes the hunt with explicit fields only', () => {
-  const hunt = { title: 't', intro: 'i', prize_title: 'p', prize_signature: 's', secret: 'x', items: [{ id: 'a', tier: 'easy', emoji: 'e', line: 'l', hint: 'h', secret: 'x', spot: { slide: 'cover', gesture: 'tap' } }] }
-  assert.deepEqual(publishHunt(hunt), { title: 't', intro: 'i', prize_title: 'p', prize_signature: 's', items: [{ id: 'a', tier: 'easy', emoji: 'e', line: 'l', hint: 'h', spot: { slide: 'cover', gesture: 'tap' } }] })
+  const hunt = { title: 't', intro: 'i', prize_title: 'p', prize_signature: 's', found_label: 'f', secret: 'x', items: [{ id: 'a', tier: 'easy', emoji: 'e', line: 'l', hint: 'h', secret: 'x', spot: { slide: 'cover', gesture: 'tap' } }] }
+  assert.deepEqual(publishHunt(hunt), { title: 't', intro: 'i', prize_title: 'p', prize_signature: 's', found_label: 'f', items: [{ id: 'a', tier: 'easy', emoji: 'e', line: 'l', hint: 'h', spot: { slide: 'cover', gesture: 'tap' } }] })
 })
 
 test('publishes only the known spot fields', () => {

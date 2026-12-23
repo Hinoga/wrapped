@@ -8,7 +8,7 @@ function gameProblems(game, label) {
     if (!game.rounds?.length) return [`${label}: phrases needs rounds`]
     return game.rounds.filter((round) => !round.options?.includes(round.answer)).map((round) => `${label}: the answer "${round.answer}" is not among its options`)
   }
-  if (game.type === 'catch') return game.emojis?.length && game.seconds > 0 ? [] : [`${label}: catch needs emojis and seconds`]
+  if (game.type === 'catch') return game.emojis?.length >= 2 && game.seconds > 0 && game.goal > 0 && game.rule && game.win && game.lose ? [] : [`${label}: catch needs at least two emojis, seconds, a goal, a rule, a win and a lose text`]
   if (game.type === 'key') return game.lines?.length && game.holdMs > 0 ? [] : [`${label}: key needs lines and holdMs`]
   return [`${label}: unknown game type "${game.type}"`]
 }

@@ -38,7 +38,7 @@ export function renderPairsGame({ pairs, intro }, { sound, haptics, random }) {
         caption.textContent = `${first.card.emoji} ${first.card.label}`
         sound.play('sparkle')
         haptics.pulse([12, 40, 12])
-        status.textContent = matched === pairs.length ? `Las encontraste todas en ${tries} intentos.` : `${matched} de ${pairs.length} parejas`
+        status.textContent = matched === pairs.length ? `¡Las encontraste todas en ${tries} intentos!` : `${matched} de ${pairs.length} parejas`
         return
       }
       locked = true

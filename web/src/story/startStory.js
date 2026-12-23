@@ -26,6 +26,7 @@ export function startStory(root, payload) {
   const tray = hunt ? renderHuntTray({ hunt, store, sound, haptics }) : null
   const progress = createProgress(slides)
   const stage = h('div', 'stage')
+  const count = h('span', 'slide-count')
   const themeMeta = document.querySelector('meta[name="theme-color"]')
   let state = createNavigation(slides.length)
 
@@ -42,11 +43,12 @@ export function startStory(root, payload) {
     if (state.index === slides.length - 1) incoming.append(renderReplay(restart))
     stage.append(incoming)
     progress.update(state.index)
+    count.textContent = `${state.index + 1}/${slides.length}`
     themeMeta.setAttribute('content', themeColor(slide.theme))
     root.dataset.theme = slide.theme
     runCounters(incoming)
     mountInteraction(incoming, slide, { sound, haptics })
-    if (hunt) mountHunt(incoming, slide, { items: hunt.items, found: store.found(), collect: tray.collect })
+    if (hunt) mountHunt(incoming, slide, { items: hunt.items, store, collect: tray.collect })
     sound.play(slide.cue)
     if (slide.cue === 'finale') haptics.pulse([30, 80, 30, 400, 30, 80, 30])
     else if (slide.cue === 'bell') haptics.pulse([20, 60, 20])
@@ -74,7 +76,7 @@ export function startStory(root, payload) {
     if (event.key === 'ArrowRight' || event.key === ' ') go('next')
     if (event.key === 'ArrowLeft') go('back')
   })
-  root.replaceChildren(progress.element, renderMuteButton(sound), stage, ...(tray ? [tray.element] : []))
+  root.replaceChildren(progress.element, count, renderMuteButton(sound), stage, ...(tray ? [tray.element] : []))
   tray?.refresh()
   show('fade')
 }

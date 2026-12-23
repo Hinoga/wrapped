@@ -7,7 +7,7 @@ import { huntTexts } from './huntTexts.js'
 
 const stats = { daily: { start: '2026-01-01' }, data_through: '2026-12-21' }
 const item = (patch = {}) => ({ id: 'a', tier: 'easy', emoji: 'e', line: 'l', hint: 'h', spot: { slide: 'cover', gesture: 'tap', at: { left: '1%' } }, ...patch })
-const hunt = (items = [item()]) => ({ title: 't', intro: 'i', prize_title: 'p', prize_signature: 's', items })
+const hunt = (items = [item()]) => ({ title: 't', intro: 'i', prize_title: 'p', prize_signature: 's', found_label: 'f', items })
 
 test('a complete hunt has no problems and none is fine', () => {
   assert.deepEqual(assertHunt(hunt(), stats), [])
@@ -23,12 +23,13 @@ test('rejects duplicate ids, a bad tier and missing gesture data', () => {
 })
 
 test('a cell spot must be a date inside the data', () => {
-  assert.match(assertHunt(hunt([item({ spot: { slide: 'every-day', gesture: 'cell', date: '2027-01-01' } })]), stats).join(), /outside the data/)
-  assert.match(assertHunt(hunt([item({ spot: { slide: 'every-day', gesture: 'cell' } })]), stats).join(), /needs a date/)
-  assert.deepEqual(assertHunt(hunt([item({ spot: { slide: 'every-day', gesture: 'cell', date: '2026-07-25' } })]), stats), [])
+  assert.match(assertHunt(hunt([item({ spot: { slide: 'every-day', gesture: 'cell', date: '2027-01-01', message: 'm' } })]), stats).join(), /outside the data/)
+  assert.match(assertHunt(hunt([item({ spot: { slide: 'every-day', gesture: 'cell', message: 'm' } })]), stats).join(), /needs a date/)
+  assert.match(assertHunt(hunt([item({ spot: { slide: 'every-day', gesture: 'cell', date: '2026-07-25' } })]), stats).join(), /needs a message/)
+  assert.deepEqual(assertHunt(hunt([item({ spot: { slide: 'every-day', gesture: 'cell', date: '2026-07-25', message: 'm' } })]), stats), [])
 })
 
-const game = { type: 'catch', intro: 'i', emojis: ['e'], seconds: 3 }
+const game = { type: 'catch', intro: 'i', rule: 'r', win: 'w', lose: 'l', goal: 1, emojis: ['e', 'f'], seconds: 3 }
 const scene = (patch = {}) => ({ icon: 'i', kicker: 'k', title: 't', clue: 'c', game, ...patch })
 const waiting = (scenes = [scene(), scene(), scene(), scene()]) => ({ date: '2026-12-24', scenes })
 
@@ -56,12 +57,12 @@ test('every game and hunt text is collected for the privacy scan', () => {
   const games = [
     { type: 'pairs', intro: 'pi', pairs: [{ emoji: 'e', label: 'pl' }] },
     { type: 'phrases', intro: 'qi', rounds: [{ before: 'qb', after: 'qa', options: ['qo'], answer: 'qo' }] },
-    { type: 'catch', intro: 'ci' },
+    { type: 'catch', intro: 'ci', rule: 'cr', win: 'cw', lose: 'cl', goal: 1 },
     { type: 'key', intro: 'ki', lines: ['kl'] },
   ]
   const texts = waitingTexts({ scenes: games.map((entry) => scene({ game: entry })) })
-  for (const expected of ['pi', 'pl', 'qi', 'qb', 'qa', 'qo', 'ci', 'ki', 'kl', 'k', 't', 'c']) assert.ok(texts.includes(expected), expected)
-  assert.deepEqual(huntTexts(hunt()).sort(), ['h', 'i', 'l', 'p', 's', 't'])
+  for (const expected of ['pi', 'pl', 'qi', 'qb', 'qa', 'qo', 'ci', 'cr', 'cw', 'cl', 'ki', 'kl', 'k', 't', 'c']) assert.ok(texts.includes(expected), expected)
+  assert.deepEqual(huntTexts(hunt()).filter(Boolean).sort(), ['f', 'h', 'i', 'l', 'p', 's', 't'])
   assert.deepEqual(huntTexts(undefined), [])
 })
 
@@ -71,6 +72,13 @@ test('a hold spot only accepts a known target', () => {
 })
 
 test('text collection survives malformed config so the readable error can be raised', () => {
-  assert.deepEqual(huntTexts({ title: 't' }), ['t', undefined, undefined, undefined])
+  assert.deepEqual(huntTexts({ title: 't' }).filter(Boolean), ['t'])
   assert.doesNotThrow(() => waitingTexts({ scenes: [{ kicker: 'k', title: 't', clue: 'c', game: { type: 'pairs' } }, { kicker: 'k', title: 't', clue: 'c' }] }))
+})
+
+test('a catch game needs a rule, a result and at least two emojis', () => {
+  const catchScene = (game) => ({ icon: 'i', kicker: 'k', title: 't', clue: 'c', game })
+  const scenes = (game) => ({ date: '2026-12-24', scenes: [catchScene(game), catchScene(game), catchScene(game), catchScene(game)] })
+  assert.match(assertWaiting(scenes({ type: 'catch', intro: 'i', emojis: ['e', 'f'], seconds: 3 }), '2026-12-25').join(), /a goal, a rule, a win and a lose text/)
+  assert.match(assertWaiting(scenes({ type: 'catch', intro: 'i', rule: 'r', win: 'w', lose: 'l', goal: 1, emojis: ['e'], seconds: 3 }), '2026-12-25').join(), /at least two emojis/)
 })

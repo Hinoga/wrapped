@@ -1,4 +1,4 @@
-const SPOT_FIELDS = ['slide', 'gesture', 'at', 'selector', 'date']
+const SPOT_FIELDS = ['slide', 'gesture', 'at', 'selector', 'date', 'message']
 
 export function publishHunt(hunt) {
   return {
@@ -6,6 +6,7 @@ export function publishHunt(hunt) {
     intro: hunt.intro,
     prize_title: hunt.prize_title,
     prize_signature: hunt.prize_signature,
+    found_label: hunt.found_label,
     items: hunt.items.map((item) => ({
       id: item.id,
       tier: item.tier,

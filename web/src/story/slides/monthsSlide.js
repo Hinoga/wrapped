@@ -23,7 +23,7 @@ export function monthsSlide({ stats, config }) {
     visual: {
       type: 'bars',
       peakLabel: formatNumber(peakMonth.messages),
-      tapHint: 'Toca cada barra para ver cuántos mensajes nos escribimos ese mes y cuántos por día.',
+      tapHint: 'Toca cada barra: mira cuántos mensajes nos escribimos ese mes y cuántos por día.',
       bars: stats.per_month.map((month, index) => ({
         label: MONTH_NAMES[Number(month.month.slice(5)) - 1][0].toUpperCase(),
         full: monthName(month),

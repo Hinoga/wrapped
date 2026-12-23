@@ -6,7 +6,7 @@ export function pickScene(scene, index, photos, names) {
     chapter: 2,
     cue: 'flip',
     theme: 'coral',
-    kicker: 'Una al azar',
+    kicker: 'Escoge una',
     headline: scene.headline,
     sub: scene.sub,
     visual: { type: 'pick', cards: scene.cards.map((card) => ({ text: card.text, label: voiceLabel(card.from, card.date, names) })) },

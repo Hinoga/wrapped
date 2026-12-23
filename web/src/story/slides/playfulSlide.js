@@ -13,9 +13,9 @@ export function playfulSlide({ stats, config }) {
     chapter: 1,
     cue: 'wink',
     theme: 'wine',
-    kicker: 'Y como no todo es dulce…',
+    kicker: 'Y no todo es dulce…',
     headline: playful.headline,
-    sub: 'También hay lo travieso. Y algunas cosas se dicen mejor con un emoji.',
+    sub: 'También hay cosas traviesas. Y algunas se dicen mejor con un emoji.',
     note: 'Ahora, los momentos que no caben en un chat.',
     visual: {
       type: 'lines',

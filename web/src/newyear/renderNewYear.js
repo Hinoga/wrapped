@@ -14,7 +14,7 @@ export function renderNewYear(year) {
   const canvas = h('canvas', 'sky')
   const inner = h('div', 'slide-inner')
   const wish = h('p', 'sub wish', WISHES[0])
-  inner.append(h('h1', 'headline', `¡Feliz ${year}!`), wish, h('p', 'note', 'Gracias por abrir este regalo. Ya está completo.'), h('p', 'hint tap-hint', 'Toca el cielo'))
+  inner.append(h('h1', 'headline', `¡Feliz ${year}!`), wish, h('p', 'note', 'Gracias por abrir este regalo.'), h('p', 'hint tap-hint', 'Toca el cielo'))
   section.append(canvas, inner)
   const sound = createSoundEngine()
   const reduced = prefersReducedMotion()

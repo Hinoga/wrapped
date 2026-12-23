@@ -28,7 +28,7 @@ test('builds a heatmap with the cutoffs, notes, streak, legend and prompt', () =
   assert.ok(visual.streak.includes('40'))
   assert.ok(visual.streak.includes('Duolingo'))
   assert.deepEqual(visual.legend, { less: 'Menos', more: 'Más' })
-  assert.equal(visual.prompt, 'Toca o desliza el dedo sobre los días para ver cuánto nos escribimos')
+  assert.equal(visual.prompt, 'Toca o desliza el dedo sobre los días y mira cuánto nos escribimos')
 })
 
 test('the streak follows the longest streak in the stats', () => {

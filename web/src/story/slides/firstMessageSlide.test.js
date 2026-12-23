@@ -13,7 +13,7 @@ test('shows the configured voice notes on the first-message date, in chapter 0',
   assert.equal(slide.chapter, 0)
   assert.equal(slide.kicker, 'Todo empezó así')
   assert.equal(slide.headline, 'El año empezó con nuestras voces.')
-  assert.equal(slide.sub, 'Antes de escribirnos, nos mandamos un audio. Así de cerca empezó este año.')
+  assert.equal(slide.sub, 'Antes de escribirnos, nos mandamos un audio. Así empezó este año: cerquita.')
   assert.deepEqual(slide.visual, { type: 'chat', day: '2026-01-01', messages })
 })
 

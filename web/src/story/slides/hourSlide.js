@@ -12,7 +12,7 @@ export function hourSlide({ stats }) {
     theme: 'plum',
     kicker: '¿Y a qué hora?',
     headline: `Las ${hourPhrase(peak)}.`,
-    sub: `El ${share}% de todo el año cabe ahí: ${formatNumber(stats.per_hour[peak])} mensajes en esa hora. Es cuando el día termina y nos lo contamos todo.`,
+    sub: `El ${share}% de todo el año cabe ahí: ${formatNumber(stats.per_hour[peak])} mensajes en esa hora. Es cuando se acaba el día y nos contamos todo.`,
     visual: {
       type: 'guess',
       question: '¿A qué hora nos escribimos más?',

@@ -18,8 +18,8 @@ export function phrasesSlide({ stats, config }) {
     cue: 'laugh',
     theme: 'coral',
     kicker: 'Y entre tantas palabras…',
-    headline: 'Lo que más nos decimos.',
-    sub: `Nos reímos, nos llamamos «mi amor» y todavía nos sobró un «te extraño»: más de ${formatNumber(atLeast(phrases.te_extraño))} veces.`,
+    headline: 'Lo que nos decimos siempre.',
+    sub: `Nos reímos, nos decimos «mi amor» y todavía sobró un «te extraño»: más de ${formatNumber(atLeast(phrases.te_extraño))} veces.`,
     visual: { type: 'counters', rows, max: Math.max(...rows.map((row) => row.value)), emojis },
   }
 }

@@ -12,9 +12,9 @@ export function wordsSlide({ stats, config }) {
     chapter: 1,
     cue: 'chips',
     theme: 'wine',
-    kicker: 'Lo que más dijimos',
+    kicker: 'Palabra por palabra',
     headline: 'Las palabras que más nos decimos.',
-    sub: `«${top.word}»: más de ${formatNumber(atLeast(top.count))} veces, casi ${formatNumber(top.count / stats.days_elapsed)} al día. Las demás, más grandes o más chiquitas según cuánto las usamos, solas o juntas.`,
+    sub: `«${top.word}»: más de ${formatNumber(atLeast(top.count))} veces, casi ${formatNumber(top.count / stats.days_elapsed)} al día. Mientras más las usamos, más grandes se ven.`,
     visual: { type: 'chips', words: shown, tapHint: 'Muévelas con el dedo, lánzalas, juega con ellas' },
   }
 }

@@ -25,7 +25,7 @@ export function renderKeyGame({ lines, holdMs, intro }, { sound, haptics }) {
     opened = true
     cancelAnimationFrame(frame)
     key.classList.add('open')
-    status.textContent = 'Se abrió.'
+    status.textContent = '¡Se abrió!'
     lines.forEach((text, index) => {
       const line = h('p', 'key-line', text)
       line.style.setProperty('--i', String(index))
