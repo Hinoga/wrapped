@@ -1,9 +1,13 @@
 import { publishScene } from './publishScene.js'
+import { publishWaiting } from './publishWaiting.js'
+import { publishHunt } from './publishHunt.js'
 
 export function selectPublishedConfig(config, photos) {
   return {
     closing_text: config.closing_text,
     teasers: config.teasers ?? [],
+    waiting: config.waiting ? publishWaiting(config.waiting) : null,
+    hunt: config.hunt ? publishHunt(config.hunt) : null,
     names: { yo: config.names.yo, tu: config.names.tu },
     month_notes: config.month_notes ?? {},
     nickname: config.nickname ?? '',

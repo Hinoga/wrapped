@@ -4,7 +4,7 @@ import { prefersReducedMotion } from './prefersReducedMotion.js'
 
 const UNITS = [['days', 'días'], ['hours', 'horas'], ['minutes', 'min'], ['seconds', 'seg']]
 
-export function renderCountdown(unlockDate) {
+export function renderCountdown(unlockDate, room) {
   const clock = h('div', 'countdown')
   clock.setAttribute('role', 'timer')
   const values = UNITS.map(([unit, label]) => {
@@ -15,7 +15,8 @@ export function renderCountdown(unlockDate) {
     return [unit, value]
   })
   const teaser = h('p', 'teaser')
-  const element = renderScreen('cream', `Todavía no es ${Number(unlockDate.slice(8))}.`, 'Tu regalo se abre en:', [clock, teaser])
+  const element = renderScreen('cream', `Todavía no es ${Number(unlockDate.slice(8))}.`, 'Tu regalo se abre en:', [clock, teaser, ...(room ? [room.element] : [])])
+  element.classList.add('scroll')
 
   const swap = (node, text, duration) => {
     if (node.textContent === text) return
@@ -27,5 +28,6 @@ export function renderCountdown(unlockDate) {
     element,
     showTime: (time) => values.forEach(([unit, value]) => swap(value, String(time[unit]).padStart(2, '0'), 260)),
     showTeaser: (text) => swap(teaser, text, 700),
+    showScenes: (count) => room?.showScenes(count),
   }
 }

@@ -58,3 +58,20 @@ test('refreshes on wake without stacking timers', () => {
   run.clock.advance()
   assert.equal(run.times.length, 3)
 })
+
+test('reports how many scenes are open on every tick', () => {
+  const clock = createInMemoryClock(new Date(2026, 11, 24, 10, 59, 58))
+  const counts = []
+  runCountdown({
+    schedule,
+    teasers: [],
+    view: { showTime: () => {}, showTeaser: () => {}, showScenes: (count) => counts.push(count) },
+    clock,
+    onDone: () => {},
+    sceneCount: (now) => (now.getHours() >= 11 ? 2 : 1),
+  })
+  clock.advance()
+  clock.advance()
+  clock.advance()
+  assert.deepEqual(counts, [1, 1, 2, 2])
+})

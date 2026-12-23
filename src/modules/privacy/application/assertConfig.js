@@ -2,6 +2,10 @@ import { findIdentifiers } from './findIdentifiers.js'
 import { matchesExclude } from './matchesExclude.js'
 import { sceneTexts } from './sceneTexts.js'
 import { sceneDates } from './sceneDates.js'
+import { waitingTexts } from './waitingTexts.js'
+import { huntTexts } from './huntTexts.js'
+import { assertWaiting } from './assertWaiting.js'
+import { assertHunt } from './assertHunt.js'
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const FORBIDDEN_STATS_KEYS = ['who', 'sender', 'author', 'speaker', 'speakers']
@@ -12,6 +16,8 @@ function publishedTexts(config) {
     ...(config.first_message?.messages ?? []).map((message) => message.text),
     ...(config.closing_lines ?? []),
     ...(config.teasers ?? []),
+    ...waitingTexts(config.waiting),
+    ...huntTexts(config.hunt),
     config.signature,
     config.nickname,
     ...(config.terms_show ?? []).map((term) => term.label),
@@ -48,6 +54,7 @@ export function assertConfig(config, stats) {
   if (config.playful && (!Array.isArray(config.playful.emojis) || !Array.isArray(config.playful.lines) || !config.playful.headline)) {
     problems.push('playful needs headline, emojis and lines')
   }
+  problems.push(...assertWaiting(config.waiting, config.unlock_date), ...assertHunt(config.hunt, stats))
   for (const date of Object.keys(config.day_notes ?? {})) {
     if (date < stats.daily.start || date > stats.data_through) problems.push(`day_notes ${date} is outside the data`)
   }

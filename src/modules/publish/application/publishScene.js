@@ -10,6 +10,7 @@ export function publishScene(scene) {
       caption: scene.caption,
       photos: scene.photos,
       peak: Boolean(scene.peak),
+      scratch: Boolean(scene.scratch),
       quote: publishQuote(scene.quote),
     }
   }

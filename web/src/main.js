@@ -3,11 +3,16 @@ import { getPhase } from './schedule/getPhase.js'
 import { readPassphraseFromHash } from './gate/readPassphraseFromHash.js'
 import { renderGate } from './render/renderGate.js'
 import { renderCountdown } from './render/renderCountdown.js'
-import { renderExpired } from './render/renderExpired.js'
+import { renderNewYear } from './newyear/renderNewYear.js'
 import { runCountdown } from './countdown/runCountdown.js'
 import { createBrowserClock } from './countdown/createBrowserClock.js'
 import { shuffle } from './countdown/shuffle.js'
 import { startStory } from './story/startStory.js'
+import { renderWaitingRoom } from './waiting/renderWaitingRoom.js'
+import { unlockedScenes } from './waiting/unlockedScenes.js'
+import { createSoundEngine } from './audio/createSoundEngine.js'
+import { createHaptics } from './haptics/createHaptics.js'
+import { formatDate } from './format/formatDate.js'
 
 const root = document.getElementById('app')
 const { schedule, vault } = JSON.parse(document.getElementById('vault').textContent)
@@ -19,10 +24,19 @@ function play(payload) {
 
 function enter(payload) {
   if (getPhase(schedule, new Date()) !== 'countdown') return play(payload)
-  const view = renderCountdown(schedule.unlock_date)
+  const waiting = payload.config.waiting
+  const room = waiting
+    ? renderWaitingRoom({
+        scenes: waiting.scenes,
+        startsOn: `Las sorpresas empiezan el ${formatDate(waiting.date)}.`,
+        context: { sound: createSoundEngine(), haptics: createHaptics(), random: Math.random },
+      })
+    : null
+  const view = renderCountdown(schedule.unlock_date, room)
   root.replaceChildren(view.element)
   runCountdown({
     schedule,
+    sceneCount: (now) => (waiting ? unlockedScenes(waiting.date, now) : 0),
     teasers: shuffle(payload.config.teasers, Math.random),
     view,
     clock: createBrowserClock(),
@@ -39,7 +53,7 @@ async function open(passphrase, message) {
   }
 }
 
-if (getPhase(schedule, new Date()) === 'expired') root.replaceChildren(renderExpired())
+if (getPhase(schedule, new Date()) === 'expired') root.replaceChildren(renderNewYear(Number(schedule.expire_date.slice(0, 4)) + 1))
 else {
   const fromLink = readPassphraseFromHash(location.hash)
   const gate = renderGate(open)

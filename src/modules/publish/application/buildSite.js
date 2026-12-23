@@ -5,12 +5,14 @@ import { renderPage } from './renderPage.js'
 import { readPassphrase } from './readPassphrase.js'
 import { prepareStats } from './prepareStats.js'
 import { collectPhotoNames } from './collectPhotoNames.js'
+import { assertHuntSpots } from './assertHuntSpots.js'
 
 export async function buildSite({ fileSystem, images, bundler, paths, iterations }) {
   const { config, stats, report } = prepareStats(fileSystem, paths)
   const photos = new Map()
   for (const name of collectPhotoNames(config.scenes)) photos.set(name, await images.toDataUri(`${paths.photos}/${name}`))
   const payload = { stats: selectPublishedStats(stats, config), config: selectPublishedConfig(config, photos) }
+  assertHuntSpots(payload)
   const passphrase = readPassphrase(fileSystem, paths.passphrase)
   const vault = await encryptPayload(payload, passphrase, iterations)
   const html = renderPage({

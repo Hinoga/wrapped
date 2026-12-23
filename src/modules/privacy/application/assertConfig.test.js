@@ -262,3 +262,28 @@ test('rejects a term label with an excluded keyword', () => {
   const terms = [{ match: 'mi secreto', label: 'mi secreto' }]
   assert.throws(() => assertConfig(config({ terms_show: terms }), stats({ terms: [{ label: 'mi secreto', count: 2 }] })), /excluded keyword/)
 })
+
+const waitingConfig = (patch = {}) => ({
+  date: '2026-12-24',
+  scenes: Array.from({ length: 4 }, () => ({ icon: 'i', kicker: 'k', title: 't', clue: 'una pista', game: { type: 'catch', intro: 'toca', emojis: ['e'], seconds: 5 }, ...patch })),
+})
+const huntConfig = (patch = {}) => ({
+  title: 't', intro: 'i', prize_title: 'p', prize_signature: 's',
+  items: [{ id: 'a', tier: 'easy', emoji: 'e', line: 'l', hint: 'h', spot: { slide: 'cover', gesture: 'tap', at: { left: '1%' } }, ...patch }],
+})
+
+test('accepts a valid waiting room and hunt', () => {
+  assert.equal(problemsOf(config({ waiting: waitingConfig(), hunt: huntConfig() })), null)
+})
+
+test('rejects an identifier or excluded keyword inside waiting and hunt texts', () => {
+  assert.match(problemsOf(config({ waiting: waitingConfig({ clue: 'escríbeme a ana@correo.com' }) })), /ana@correo.com/)
+  assert.match(problemsOf(config({ waiting: waitingConfig({ clue: 'es un secreto' }) })), /excluded keyword/)
+  assert.match(problemsOf(config({ hunt: huntConfig({ hint: 'es un secreto' }) })), /excluded keyword/)
+  assert.match(problemsOf(config({ hunt: huntConfig({ line: 'llama al 3001234567' }) })), /3001234567/)
+})
+
+test('reports waiting and hunt structure problems', () => {
+  assert.match(problemsOf(config({ waiting: { ...waitingConfig(), date: '2026-12-25' } })), /before unlock_date/)
+  assert.match(problemsOf(config({ hunt: huntConfig({ spot: { slide: 'every-day', gesture: 'cell', date: '2026-12-01' } }) })), /outside the data/)
+})

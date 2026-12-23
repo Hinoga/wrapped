@@ -9,8 +9,12 @@ test('publishes a quote scene with explicit fields only', () => {
 test('publishes a moment with explicit fields, a boolean peak and its quote', () => {
   const scene = { type: 'moment', date: 'd', title: 't', caption: 'c', photos: ['a.jpg'], note: 'privado', quote: { date: 'q', text: 'x', from: 'yo', who: 'Leo' } }
   assert.deepEqual(publishScene(scene), {
-    type: 'moment', date: 'd', title: 't', caption: 'c', photos: ['a.jpg'], peak: false, quote: { date: 'q', text: 'x', from: 'yo' },
+    type: 'moment', date: 'd', title: 't', caption: 'c', photos: ['a.jpg'], peak: false, scratch: false, quote: { date: 'q', text: 'x', from: 'yo' },
   })
+})
+
+test('publishes scratch true only when set', () => {
+  assert.equal(publishScene({ type: 'moment', date: 'd', title: 't', caption: 'c', photos: [], scratch: true }).scratch, true)
 })
 
 test('publishes peak true and a null quote when absent', () => {

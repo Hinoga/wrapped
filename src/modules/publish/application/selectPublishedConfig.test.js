@@ -21,7 +21,7 @@ const config = {
 
 test('publishes the explicit fields and the photos map, dropping private settings', () => {
   const published = selectPublishedConfig(config, new Map([['a.jpg', 'data:x']]))
-  assert.deepEqual(Object.keys(published).sort(), ['closing_lines', 'closing_text', 'day_notes', 'emojis_show', 'first_message', 'month_notes', 'names', 'nickname', 'photos', 'playful', 'scenes', 'signature', 'teasers', 'words_show'])
+  assert.deepEqual(Object.keys(published).sort(), ['closing_lines', 'closing_text', 'day_notes', 'emojis_show', 'first_message', 'hunt', 'month_notes', 'names', 'nickname', 'photos', 'playful', 'scenes', 'signature', 'teasers', 'waiting', 'words_show'])
   assert.deepEqual(published.photos, { 'a.jpg': 'data:x' })
   assert.deepEqual(published.first_message, { messages: [{ from: 'yo', kind: 'text', text: 'hola', time: '9:00' }, { from: 'tu', kind: 'audio', text: '', time: '9:01' }] })
   assert.deepEqual(published.names, { yo: 'Leo', tu: 'Ana' })

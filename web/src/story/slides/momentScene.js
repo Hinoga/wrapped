@@ -11,6 +11,8 @@ export function momentScene(scene, index, photos, names) {
     headline: scene.title,
     sub: scene.caption,
     quote: scene.quote ? { text: scene.quote.text, label: voiceLabel(scene.quote.from, scene.quote.date, names) } : null,
+    interaction: scene.scratch ? 'scratch' : null,
+    hint: scene.scratch ? 'Rasca la foto con el dedo' : '',
     visual: { type: 'photos', peak: scene.peak, index, photos: scene.photos.map((name) => ({ src: photos[name], alt: scene.title })) },
   }
 }
